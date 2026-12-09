@@ -102,6 +102,7 @@ Codex projektne skille poišče v `.agents/skills/`. Izrecno jih lahko zahtevate
 | [`AGENTS.md`](AGENTS.md) | Projektna navodila, ukazi za preverjanje in meje dovoljenj. |
 | [`docs/05-uporabniske-zgodbe.md`](docs/05-uporabniske-zgodbe.md) in [`docs/adr/`](docs/adr/) | Sprejemni kriteriji in arhitekturne odločitve. |
 | [`testiraj-uporabnisko-zgodbo`](.agents/skills/testiraj-uporabnisko-zgodbo/SKILL.md) | Pretvorba sprejemnih kriterijev v avtomatizirane ali ročne preizkuse. |
+| [`dodaj-api-endpoint`](.agents/skills/dodaj-api-endpoint/SKILL.md) | Dodajanje ali razširitev poti Express API, preverjanje dostopa in testi pogodbe HTTP. |
 | `docs/specs/` | Mesto za specifikacije posameznih zgodb, začenši z US-08 v 5. fazi. |
 | `.codex/config.toml` | Mesto projektne konfiguracije Codexa in povezav MCP iz 3. in 4. faze. |
 

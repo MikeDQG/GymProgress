@@ -13,6 +13,7 @@
 Codex poišče projektne skille v `.agents/skills/`. Izberi skill glede na nalogo in pred izvedbo preberi njegov `SKILL.md`. Ob izrecni omembi uporabi navedeno datoteko tudi, če skill v seji ni prikazan med samodejno zaznanimi.
 
 - [`testiraj-uporabnisko-zgodbo`](.agents/skills/testiraj-uporabnisko-zgodbo/SKILL.md) uporabi za pretvorbo sprejemnih kriterijev v preverljive teste.
+- [`dodaj-api-endpoint`](.agents/skills/dodaj-api-endpoint/SKILL.md) uporabi za dodajanje ali razširitev poti Express API.
 
 ## Konvencije
 
