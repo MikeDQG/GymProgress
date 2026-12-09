@@ -95,12 +95,13 @@ Funkcionalnosti US-02 do US-07 so preverjene z avtomatiziranimi in ročnimi test
 ## Agentno programiranje
 
 Odprite novo sejo Codexa v korenu repozitorija `GymProgress`, kjer je `package.json`.
+Codex projektne skille poišče v `.agents/skills/`. Izrecno jih lahko zahtevate po imenu, na primer »Uporabi skill `testiraj-uporabnisko-zgodbo` za sprejemne kriterije US-08.«
 
 | Pot | Vsebina |
 | --- | --- |
 | [`AGENTS.md`](AGENTS.md) | Projektna navodila, ukazi za preverjanje in meje dovoljenj. |
 | [`docs/05-uporabniske-zgodbe.md`](docs/05-uporabniske-zgodbe.md) in [`docs/adr/`](docs/adr/) | Sprejemni kriteriji in arhitekturne odločitve. |
-| `.agents/skills/` | Mesto za projektne skille iz 2. faze. |
+| [`testiraj-uporabnisko-zgodbo`](.agents/skills/testiraj-uporabnisko-zgodbo/SKILL.md) | Pretvorba sprejemnih kriterijev v avtomatizirane ali ročne preizkuse. |
 | `docs/specs/` | Mesto za specifikacije posameznih zgodb, začenši z US-08 v 5. fazi. |
 | `.codex/config.toml` | Mesto projektne konfiguracije Codexa in povezav MCP iz 3. in 4. faze. |
 
