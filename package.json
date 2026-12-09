@@ -11,7 +11,7 @@
   "scripts": {
     "dev": "concurrently -k -n api,web \"npm run dev -w backend\" \"npm run dev -w frontend\"",
     "build": "npm run build --workspaces",
-    "lint": "eslint frontend backend --max-warnings=0",
+    "lint": "eslint frontend backend mcp-server/src --max-warnings=0",
     "test": "vitest run",
     "test:coverage": "vitest run --coverage",
     "typecheck": "npm run typecheck --workspaces",
