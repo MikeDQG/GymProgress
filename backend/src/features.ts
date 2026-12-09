@@ -1,5 +1,6 @@
 import { Router, type Response } from 'express';
 import type { SupabaseClient } from '@supabase/supabase-js';
+import { historyPageSize, isWorkoutId, parseHistoryQuery } from './workout-history.js';
 
 export function databaseResponse(
   res: Response,
@@ -111,6 +112,67 @@ export function featureRoutes() {
         .order('started_at', { ascending: false })
         .limit(50),
     );
+  });
+  router.use('/sessions/history', (_req, res, next) => {
+    if (res.locals.profile.role !== 'stranka') {
+      res.status(403).json({ error: 'Zgodovina treningov je na voljo strankam.' });
+      return;
+    }
+    next();
+  });
+  router.get('/sessions/history', async (req, res) => {
+    const filters = parseHistoryQuery(req.query);
+    if (!filters) {
+      res.status(400).json({ error: 'Preverite datumski filter in stran zgodovine.' });
+      return;
+    }
+    const query = client(res)
+      .from('workout_sessions')
+      .select('id,program_name,completed_at')
+      .eq('trainee_id', res.locals.profile.id)
+      .not('completed_at', 'is', null);
+    if (filters.from) query.gte('completed_at', filters.from);
+    if (filters.before) query.lt('completed_at', filters.before);
+    if (filters.after) {
+      const { completedAt, id } = filters.after;
+      // The cursor keeps the database timestamp precision, including fractions below a millisecond.
+      query.or(
+        `completed_at.lt."${completedAt}",and(completed_at.eq."${completedAt}",id.lt.${id})`,
+      );
+    }
+    const result = await query
+      .order('completed_at', { ascending: false })
+      .order('id', { ascending: false })
+      .limit(historyPageSize + 1);
+    if (result.error) {
+      databaseResponse(res, result);
+      return;
+    }
+    const sessions = result.data.slice(0, historyPageSize);
+    const last = sessions.at(-1);
+    const nextCursor =
+      last && result.data.length > historyPageSize ? `${last.completed_at}|${last.id}` : null;
+    res.json({ sessions, nextCursor });
+  });
+  router.get('/sessions/history/:id', async (req, res) => {
+    if (!isWorkoutId(req.params.id)) {
+      res.status(400).json({ error: 'Neveljaven ID treninga.' });
+      return;
+    }
+    const result = await client(res)
+      .from('workout_sessions')
+      .select(
+        'id,program_name,completed_at,program_snapshot,program_snapshot_reconstructed,total_volume_kg,workout_sets(id,exercise_position,set_number,reps,weight_kg)',
+      )
+      .eq('trainee_id', res.locals.profile.id)
+      .not('completed_at', 'is', null)
+      .eq('id', req.params.id)
+      .maybeSingle();
+    if (!result.error && !result.data) {
+      res.status(404).json({ error: 'Zaključenega treninga ni mogoče najti.' });
+      return;
+    }
+    databaseResponse(res, result);
   });
   router.get('/clients/:id/sessions', async (req, res) => {
     const permission = await client(res).rpc('get_client_profile', { client: req.params.id });

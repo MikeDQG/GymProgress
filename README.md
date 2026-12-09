@@ -5,10 +5,9 @@
 [Odpri aplikacijo GymProgress](https://mikedqg.github.io/GymProgress/)
 
 Spletna aplikacija za načrtovanje treningov in spremljanje napredka.
-Implementirane so **US-01 do US-07**: registracija in prijava, lastni programi,
+Implementirane so **US-01 do US-08**: registracija in prijava, lastni programi,
 povabila in potrditev povezave s trenerjem, dodelitev programa, beleženje serij,
-zaključek treninga z volumnom ter zaznavanje in prikaz novih osebnih rekordov.
-Vmesnik je preprost, v sivinskih odtenkih. Funkcionalnosti po US-07 še niso implementirane.
+zaključek treninga z volumnom, osebni rekordi in zgodovina zaključenih treningov.
 
 ## CI/CD
 
@@ -86,6 +85,8 @@ Uporabnik lahko ustvarja in ureja programe treningov ter dodaja vaje iz obstoje�
 Stranka se lahko poveže s trenerjem, ki ji po potrditvi povezave dodeli program. Dodeljeni program lahko stranka uporabi za začetek treninga.
 
 Med treningom uporabnik beleži serije, ponovitve in težo v kilogramih. Podatke lahko spreminja do zaključka treninga. Ob zaključku se samodejno izračuna skupni volumen in preverijo novi osebni rekordi.
+
+Stranka v zavihku **Zgodovina** filtrira svoje zaključene treninge po datumu in odpre shranjene vaje, serije ter skupni volumen. Datumski filter vključuje oba izbrana dneva in uporablja časovni pas brskalnika.
 
 Podatki se shranjujejo v PostgreSQL (Supabase). Dostop je zaščiten z avtentikacijo in pravili RLS, ki zagotavljajo, da uporabniki dostopajo samo do dovoljenih podatkov. Vsa pisanja potekajo prek preverjenih SQL funkcij in Express API-ja.
 
