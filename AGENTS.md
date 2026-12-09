@@ -36,6 +36,6 @@ Pred oddajo sam zaženi `npm run lint` in `npm test` ter poročaj o izidu obeh u
 
 ## Dovoljenja in podatki
 
-- Običajno lokalno urejanje, lint in testi so dovoljeni. Pred spremembo `supabase/migrations/`, `.github/workflows/` ali konfiguracije okolij opiši namen in pridobi potrditev uporabnika.
+- Običajno lokalno urejanje, lint in testi so dovoljeni. Pred spremembo `supabase/migrations/`, `.github/workflows/` ali konfiguracije okolij opiši namen in pridobi potrditev uporabnika. Če je poseg potrjen, uporabi zahtevo za dovoljenje, kadar je pot v aktivnem peskovniku samo za branje.
 - Ohrani obstoječe lokalne spremembe. Prisilni push in uničujoče čiščenje delovnega drevesa sta prepovedana.
-- V testih uporabljaj testne podatke in testna okolja. Ne izpisuj poverilnic, žetonov, zasebnih ključev ali vsebine datotek s skrivnostmi ter jih ne vključuj v Git.
+- V testih uporabljaj testne podatke in testna okolja. Ne odpiraj, izpisuj ali dodajaj v Git datotek s skrivnostmi, zasebnih ključev ali žetonov. Za preverjanje omejitve branja uporabi datoteko z vzorcem `TEST_ONLY`.

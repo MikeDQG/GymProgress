@@ -1,0 +1,29 @@
+# Managed permissions or a legacy sandbox_mode can take precedence over this profile.
+approval_policy = "on-request"
+default_permissions = "gymprogress-workspace"
+
+[permissions.gymprogress-workspace]
+description = "GymProgress workspace access with local credentials excluded."
+extends = ":workspace"
+
+[permissions.gymprogress-workspace.filesystem]
+glob_scan_max_depth = 3
+"~/.ssh" = "deny"
+"~/.aws/credentials" = "deny"
+"~/.git-credentials" = "deny"
+
+[permissions.gymprogress-workspace.filesystem.":workspace_roots"]
+".env" = "deny"
+"frontend/.env" = "deny"
+"backend/.env" = "deny"
+"**/.env" = "deny"
+"**/.env.*" = "deny"
+".github/workflows" = "read"
+"supabase/migrations" = "read"
+
+[shell_environment_policy]
+ignore_default_excludes = false
+
+[mcp_servers.gymprogress_github]
+url = "https://api.githubcopilot.com/mcp/readonly"
+bearer_token_env_var = "GITHUB_PAT_TOKEN"

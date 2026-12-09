@@ -1,0 +1,24 @@
+# Match common force flags before or after the project's default remote.
+prefix_rule(
+    pattern = [["git", "git.exe"], "push", ["--force", "-f", "--force-with-lease", "--mirror"]],
+    decision = "forbidden",
+    justification = "GymProgress uses pull requests and forbids forced pushes.",
+)
+
+prefix_rule(
+    pattern = [["git", "git.exe"], "push", "origin", ["--force", "-f", "--force-with-lease", "--mirror"]],
+    decision = "forbidden",
+    justification = "GymProgress uses pull requests and forbids forced pushes.",
+)
+
+prefix_rule(
+    pattern = [["git", "git.exe"], "reset", "--hard"],
+    decision = "forbidden",
+    justification = "Preserve local changes in the GymProgress working tree.",
+)
+
+prefix_rule(
+    pattern = [["git", "git.exe"], "clean", ["-f", "-fd", "-df", "-fdx", "-xdf"]],
+    decision = "forbidden",
+    justification = "Preserve untracked files in the GymProgress working tree.",
+)

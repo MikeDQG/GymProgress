@@ -105,7 +105,7 @@ Codex projektne skille poišče v `.agents/skills/`. Izrecno jih lahko zahtevate
 | [`testiraj-uporabnisko-zgodbo`](.agents/skills/testiraj-uporabnisko-zgodbo/SKILL.md) | Pretvorba sprejemnih kriterijev v avtomatizirane ali ročne preizkuse. |
 | [`dodaj-api-endpoint`](.agents/skills/dodaj-api-endpoint/SKILL.md) | Dodajanje ali razširitev poti Express API, preverjanje dostopa in testi pogodbe HTTP. |
 | `docs/specs/` | Mesto za specifikacije posameznih zgodb, začenši z US-08 v 5. fazi. |
-| `.codex/config.toml` | Mesto projektne konfiguracije Codexa in povezav MCP iz 3. in 4. faze. |
+| [Varnostne nastavitve agentov](docs/08-varnost-agentov.md) | Projektni profil Codexa, ukazna pravila, oblikovalni hook in nastavitve VS Code/Copilot. |
 
 ## Dokumentacija
 
