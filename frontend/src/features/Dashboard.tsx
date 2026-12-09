@@ -4,6 +4,7 @@ import { Programs } from './Programs';
 import { Connections } from './Connections';
 import { Assignments } from './Assignments';
 import { Workouts } from './Workouts';
+import { WorkoutHistory } from './WorkoutHistory';
 
 export function Dashboard({
   token,
@@ -47,11 +48,21 @@ export function Dashboard({
         >
           Treningi
         </button>
+        {role === 'stranka' && (
+          <button
+            className="secondary"
+            aria-pressed={tab === 'history'}
+            onClick={() => setTab('history')}
+          >
+            Zgodovina
+          </button>
+        )}
       </nav>
       {tab === 'programs' && <Programs api={api} userId={userId} />}
       {tab === 'assignments' && <Assignments api={api} role={role} userId={userId} />}
       {tab === 'connections' && <Connections api={api} role={role} />}
       {tab === 'workouts' && <Workouts api={api} />}
+      {tab === 'history' && role === 'stranka' && <WorkoutHistory key={userId} api={api} />}
     </div>
   );
 }

@@ -5,10 +5,9 @@
 [Odpri aplikacijo GymProgress](https://mikedqg.github.io/GymProgress/)
 
 Spletna aplikacija za načrtovanje treningov in spremljanje napredka.
-Implementirane so **US-01 do US-07**: registracija in prijava, lastni programi,
+Implementirane so **US-01 do US-08**: registracija in prijava, lastni programi,
 povabila in potrditev povezave s trenerjem, dodelitev programa, beleženje serij,
-zaključek treninga z volumnom ter zaznavanje in prikaz novih osebnih rekordov.
-Vmesnik je preprost, v sivinskih odtenkih. Funkcionalnosti po US-07 še niso implementirane.
+zaključek treninga z volumnom, osebni rekordi in zgodovina zaključenih treningov.
 
 ## CI/CD
 
@@ -87,10 +86,26 @@ Stranka se lahko poveže s trenerjem, ki ji po potrditvi povezave dodeli program
 
 Med treningom uporabnik beleži serije, ponovitve in težo v kilogramih. Podatke lahko spreminja do zaključka treninga. Ob zaključku se samodejno izračuna skupni volumen in preverijo novi osebni rekordi.
 
+Stranka v zavihku **Zgodovina** filtrira svoje zaključene treninge po datumu in odpre shranjene vaje, serije ter skupni volumen. Datumski filter vključuje oba izbrana dneva in uporablja časovni pas brskalnika.
+
 Podatki se shranjujejo v PostgreSQL (Supabase). Dostop je zaščiten z avtentikacijo in pravili RLS, ki zagotavljajo, da uporabniki dostopajo samo do dovoljenih podatkov. Vsa pisanja potekajo prek preverjenih SQL funkcij in Express API-ja.
 
 Funkcionalnosti US-02 do US-07 so preverjene z avtomatiziranimi in ročnimi testi.
 
+
+## Agentno programiranje
+
+Odprite novo sejo Codexa v korenu repozitorija `GymProgress`, kjer je `package.json`.
+Codex projektne skille poišče v `.agents/skills/`. Izrecno jih lahko zahtevate po imenu, na primer »Uporabi skill `testiraj-uporabnisko-zgodbo` za sprejemne kriterije US-08.«
+
+| Pot | Vsebina |
+| --- | --- |
+| [`AGENTS.md`](AGENTS.md) | Projektna navodila, ukazi za preverjanje in meje dovoljenj. |
+| [`docs/05-uporabniske-zgodbe.md`](docs/05-uporabniske-zgodbe.md) in [`docs/adr/`](docs/adr/) | Sprejemni kriteriji in arhitekturne odločitve. |
+| [`testiraj-uporabnisko-zgodbo`](.agents/skills/testiraj-uporabnisko-zgodbo/SKILL.md) | Pretvorba sprejemnih kriterijev v avtomatizirane ali ročne preizkuse. |
+| [`dodaj-api-endpoint`](.agents/skills/dodaj-api-endpoint/SKILL.md) | Dodajanje ali razširitev poti Express API, preverjanje dostopa in testi pogodbe HTTP. |
+| `docs/specs/` | Mesto za specifikacije posameznih zgodb, začenši z US-08 v 5. fazi. |
+| [Varnostne nastavitve agentov](docs/08-varnost-agentov.md) | Projektni profil Codexa, ukazna pravila, oblikovalni hook in nastavitve VS Code/Copilot. |
 
 ## Dokumentacija
 
