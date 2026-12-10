@@ -1,6 +1,7 @@
 import { Router, type Response } from 'express';
 import type { SupabaseClient } from '@supabase/supabase-js';
-import { historyPageSize, isWorkoutId, parseHistoryQuery } from './workout-history.js';
+import { historyPageSize, isUuid, parseHistoryQuery } from './workout-history.js';
+import { progressDayFormat, progressPages } from './workout-progress.js';
 
 export function databaseResponse(
   res: Response,
@@ -42,6 +43,50 @@ export function featureRoutes() {
 
   router.get('/exercises', async (_req, res) => {
     databaseResponse(res, await client(res).from('exercises').select('*').order('name'));
+  });
+  router.use('/progress', (_req, res, next) => {
+    if (res.locals.profile.role !== 'stranka') {
+      res.status(403).json({ error: 'Graf napredka je na voljo strankam.' });
+      return;
+    }
+    next();
+  });
+  router.get('/progress/exercises', async (_req, res) => {
+    const exercises = new Map<string, { id: string; name: string }>();
+    for await (const result of progressPages(client(res), res.locals.profile.id)) {
+      if (result.error) {
+        databaseResponse(res, result);
+        return;
+      }
+      for (const { exercises: exercise } of result.data) exercises.set(exercise.id, exercise);
+    }
+    res.json([...exercises.values()].sort((a, b) => a.name.localeCompare(b.name, 'sl')));
+  });
+  router.get('/progress/exercises/:id', async (req, res) => {
+    const format = progressDayFormat(req.query.timeZone ?? 'UTC');
+    if (!isUuid(req.params.id) || !format) {
+      res.status(400).json({ error: 'Preverite ID vaje in časovni pas.' });
+      return;
+    }
+    const dailyWeights = new Map<string, number>();
+    for await (const result of progressPages(client(res), res.locals.profile.id, req.params.id)) {
+      if (result.error) {
+        databaseResponse(res, result);
+        return;
+      }
+      for (const { workout_sessions: session, weight_kg: weight } of result.data) {
+        const date = format.format(new Date(session.completed_at));
+        dailyWeights.set(date, Math.max(dailyWeights.get(date) ?? weight, weight));
+      }
+    }
+    res.json(
+      [...dailyWeights]
+        .sort(([a], [b]) => a.localeCompare(b))
+        .map(([date, weight_kg]) => ({
+          date,
+          weight_kg,
+        })),
+    );
   });
   router.get('/programs', async (_req, res) => {
     databaseResponse(
@@ -155,7 +200,7 @@ export function featureRoutes() {
     res.json({ sessions, nextCursor });
   });
   router.get('/sessions/history/:id', async (req, res) => {
-    if (!isWorkoutId(req.params.id)) {
+    if (!isUuid(req.params.id)) {
       res.status(400).json({ error: 'Neveljaven ID treninga.' });
       return;
     }

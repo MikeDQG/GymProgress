@@ -430,6 +430,16 @@ main.workspace {
   overflow-x: auto;
   margin: 1rem 0;
 }
+.progress-exercise {
+  display: block;
+  max-width: 24rem;
+}
+.progress-chart {
+  display: block;
+  width: 100%;
+  height: 18rem;
+  margin: 1rem 0;
+}
 table {
   width: 100%;
   border: 1px solid #ccc;
