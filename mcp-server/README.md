@@ -1,6 +1,15 @@
 # GymProgress MCP
 
-Lokalni strežnik MCP uporablja uradni TypeScript SDK in transport `stdio`. Prijavi se v Supabase Auth z ločenim razvojnim računom ter kliče obstoječi Express API z dostopnim žetonom tega računa.
+## Kaj MCP omogoča
+
+MCP (Model Context Protocol) je dogovor o tem, kako agent odkrije in uporablja orodja druge aplikacije. Strežnik GymProgress omogoča, da Codex na podlagi uporabnikovega poziva prebere katalog vaj, sestavi in shrani program ter preveri, ali se je program pojavil na seznamu. Vir s podatkovnim modelom agentu pojasni, katere podatke potrebuje pri sestavljanju programa.
+
+## Kako deluje
+
+1. Codex zažene lokalni strežnik, izdelan z uradnim TypeScript SDK-jem. Sporočila MCP si izmenjujeta prek standardnega vhoda in izhoda procesa (`stdio`).
+2. Codex izbere orodje in pošlje argumente. Strežnik jih preveri po shemi orodja. Ob prvem veljavnem klicu se z ločenim razvojnim računom prijavi v Supabase Auth in pridobi dostopni žeton.
+3. Strežnik pošlje zahtevo obstoječemu Express API-ju GymProgress in ji doda dostopni žeton. API preveri identiteto in dovoljenja računa ter prebere ali shrani podatke.
+4. Strežnik vrne rezultat Codexu. Pri sestavljanju programa lahko Codex zato uporabi ID vaje iz prvega odgovora pri naslednjem klicu, nato pa preveri shranjeni program po njegovem ID-ju.
 
 ## Namestitev in zagon
 
@@ -53,6 +62,14 @@ V preverjeni seji Codex CLI, povezani z lokalnim nadomestnim API-jem, so uspeli 
 3. `list_programs` je vrnil **MCP demo** z istim ID-jem in potrdil tri serije po deset ponovitev.
 
 Za ponovitev v interaktivni seji potrdi klic `create_program`, ko Codex zahteva dovoljenje za zapis.
+
+### Preizkus z lokalnim GymProgressom
+
+V začasnem okolju z dejanskim Express API-jem, Supabase Auth in PostgreSQL je Codex uporabil ločen testni račun. Iz kataloga je prebral vajo **Mrtvi dvig**, ustvaril program **MCP demo naloga 7** (ID `35cd5c6a-783d-4a70-b5cd-6902c2aef233`) in z `list_programs` potrdil isti ID ter tri serije po deset ponovitev. Ločen drugi račun programa ni videl.
+
+Z ustvarjenim programom sem preveril tudi US-09. Po dveh serijah s 60 in 70 kg je API do zaključka treninga vrnil prazen seznam. Po zaključku je vrnil eno dnevno točko s 70 kg. Drugi testni račun te točke ni videl.
+
+Pri ročnem preizkusu v interaktivni seji Codexa je `list_programs` potrdil program **MCP demo** z ID-jem `7bc70109-2ac0-4aa2-bde4-3c889abc074b` in vajo **Mrtvi dvig**, tri serije po deset ponovitev.
 
 ## Preverjanje
 
