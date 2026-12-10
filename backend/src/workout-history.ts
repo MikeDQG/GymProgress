@@ -5,7 +5,7 @@ const timestamp =
   /^(?!0000)\d{4}-\d{2}-\d{2}T(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d{1,6})?(?:Z|[+-]\d{2}:\d{2})$/;
 const utcMilliseconds = /\.\d{3}Z$/;
 
-export function isWorkoutId(value: string) {
+export function isUuid(value: string) {
   return uuid.test(value);
 }
 
@@ -26,7 +26,7 @@ export function parseHistoryQuery(query: Record<string, unknown>) {
   if (cursor === undefined) return { from, before };
   if (typeof cursor !== 'string') return null;
   const [completedAt, id, extra] = cursor.split('|');
-  if (extra !== undefined || !isTimestamp(completedAt) || !id || !isWorkoutId(id)) return null;
+  if (extra !== undefined || !isTimestamp(completedAt) || !id || !isUuid(id)) return null;
 
   return { from, before, after: { completedAt, id } };
 }

@@ -27,3 +27,13 @@ ignore_default_excludes = false
 [mcp_servers.gymprogress_github]
 url = "https://api.githubcopilot.com/mcp/readonly"
 bearer_token_env_var = "GITHUB_PAT_TOKEN"
+[mcp_servers.gymprogress]
+command = "node"
+args = ["mcp-server/dist/server.js"]
+env_vars = [
+  "GYMPROGRESS_API_URL",
+  "GYMPROGRESS_SUPABASE_URL",
+  "GYMPROGRESS_SUPABASE_PUBLISHABLE_KEY",
+  "GYMPROGRESS_AGENT_EMAIL",
+  "GYMPROGRESS_AGENT_PASSWORD",
+]

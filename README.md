@@ -5,9 +5,9 @@
 [Odpri aplikacijo GymProgress](https://mikedqg.github.io/GymProgress/)
 
 Spletna aplikacija za načrtovanje treningov in spremljanje napredka.
-Implementirane so **US-01 do US-08**: registracija in prijava, lastni programi,
+Implementirane so **US-01 do US-09**: registracija in prijava, lastni programi,
 povabila in potrditev povezave s trenerjem, dodelitev programa, beleženje serij,
-zaključek treninga z volumnom, osebni rekordi in zgodovina zaključenih treningov.
+zaključek treninga z volumnom, osebni rekordi, zgodovina zaključenih treningov in graf napredka.
 
 ## CI/CD
 
